@@ -44,9 +44,19 @@ async def main():
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
         await pg.goto(f'file://{ROOT}/dist/itch/index.html'); await pg.wait_for_timeout(900)
         shot = lambda name: pg.screenshot(path=str(ART / f'{name}.png'))
+        async def top_shot(name, wait=0):
+            """A shot from the top of the page, taken once banners, achievement notes and deal motion are over."""
+            await pg.wait_for_timeout(wait)
+            await pg.evaluate("document.getElementById('scroll').scrollTop = 0")
+            await pg.wait_for_timeout(200); await shot(name)
         async def play_shot(name):
-            """A floor shot. Scroll the game so the boss panel is at the top and the companion under the board is in view."""
-            await pg.evaluate("document.getElementById('scroll').scrollTop = document.getElementById('boss').offsetTop - 14")
+            """A floor shot with the companion under the board in view. The boss panel sits at the top when both fit; if not, the floor panel does."""
+            await pg.evaluate("""() => {
+              const box = document.getElementById('scroll');
+              const top = (id) => document.getElementById(id).getBoundingClientRect().top + box.scrollTop - 14;
+              const buddy = document.querySelector('.buddy').getBoundingClientRect().bottom + box.scrollTop + 14;
+              box.scrollTop = buddy - top('boss') <= innerHeight ? top('boss') : top('stage');
+            }""")
             await pg.wait_for_timeout(200); await shot(name)
             await pg.evaluate("document.getElementById('scroll').scrollTop = 0")
         await shot('01-title')
@@ -57,7 +67,7 @@ async def main():
         await pg.click('[data-kind="practice"]')
         seen = set()
         for step in range(200):
-            if step == 4: await pg.wait_for_timeout(1200); await shot('03-practice')
+            if step == 4: await top_shot('03-practice', 1200)
             state = await pg.evaluate(BOT); seen.add(state)
             if state == 'practiceDone': break
         assert await pg.evaluate("window.deepsweep.run.phase") == 'practiceDone', 'practice did not finish'
@@ -75,13 +85,13 @@ async def main():
                 if info is None: break
                 phase, floor, items, opened = info
                 if phase == 'floor' and floor == 1 and opened > 18 and 'floor' not in got: got.add('floor'); await pg.wait_for_timeout(1600); await play_shot('04-floor')
-                if phase == 'shop' and state != 'shop' and 'shop' not in got and floor >= 1: got.add('shop'); await pg.wait_for_timeout(1600); await shot('05-shop')
-                if phase == 'path' and state != 'path' and 'fork' not in got: got.add('fork'); await pg.wait_for_timeout(900); await shot('06-fork')
+                if phase == 'shop' and state != 'shop' and 'shop' not in got and floor >= 1: got.add('shop'); await top_shot('05-shop', 1600)
+                if phase == 'path' and state != 'path' and 'fork' not in got: got.add('fork'); await top_shot('06-fork', 3000)
                 if phase == 'floor' and floor == 3 and opened > 16 and 'boss' not in got: got.add('boss'); await pg.wait_for_timeout(1600); await play_shot('07-boss-floor')
                 if phase in ('won', 'lost'):
                     if phase == 'won':
                         wins += 1
-                        if 'won' not in got: got.add('won'); await pg.wait_for_timeout(2600); await shot('08-win')
+                        if 'won' not in got: got.add('won'); await top_shot('08-win', 6000)
                     await pg.click('[data-action="title"]'); break
         # daily run: plays on the shared seed, result can be shared
         await pg.click('[data-action="start"][data-kind="daily"]')
@@ -103,13 +113,14 @@ async def main():
         else: await pg.click('[data-action="restart"]'); await pg.click('[data-action="restart"]')
         # stars buy a character; depth picker; achievements screen
         await pg.evaluate("window.deepsweep.profile.set('stars', 50)")
-        await pg.click('[data-action="screen"][data-to="achievements"]'); await pg.wait_for_timeout(500); await shot('09-achievements'); await pg.click('[data-action="title"]')
+        await pg.click('[data-action="screen"][data-to="achievements"]'); await top_shot('09-achievements', 4000); await pg.click('[data-action="title"]')
         await pg.click('[data-action="character"][data-id="banker"]')
         owned = await pg.evaluate("[window.deepsweep.profile.get('characters').includes('banker'), window.deepsweep.profile.get('stars'), window.deepsweep.profile.character.id]")
         assert owned == [True, 10, 'banker'], owned
         depth = await pg.evaluate("window.deepsweep.profile.get('depthMax')")
         if depth: await pg.click('[data-action="depth"][data-step="1"]')
-        await pg.wait_for_timeout(600); await shot('10-title-progress')
+        # the progress shot shows the character list and the depth picker, so it stays scrolled down to them
+        await pg.wait_for_timeout(4000); await shot('10-title-progress')
         print('endless', endless, '| share text ok | banker bought', owned, '| depth unlocked', depth)
         print('runs', runs, 'wins', wins, 'captured', sorted(got), 'errors', errs)
         prof = await pg.evaluate("localStorage.getItem('deepsweep.profile.v1')"); print(prof)
