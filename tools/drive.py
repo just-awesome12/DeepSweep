@@ -50,8 +50,13 @@ async def main():
             await pg.evaluate("document.getElementById('scroll').scrollTop = 0")
             await pg.wait_for_timeout(200); await shot(name)
         async def play_shot(name):
-            """A floor shot. Scroll the game so the boss panel is at the top and the companion under the board is in view."""
-            await pg.evaluate("document.getElementById('scroll').scrollTop = document.getElementById('boss').offsetTop - 14")
+            """A floor shot with the companion under the board in view. The boss panel sits at the top when both fit; if not, the floor panel does."""
+            await pg.evaluate("""() => {
+              const box = document.getElementById('scroll');
+              const top = (id) => document.getElementById(id).getBoundingClientRect().top + box.scrollTop - 14;
+              const buddy = document.querySelector('.buddy').getBoundingClientRect().bottom + box.scrollTop + 14;
+              box.scrollTop = buddy - top('boss') <= innerHeight ? top('boss') : top('stage');
+            }""")
             await pg.wait_for_timeout(200); await shot(name)
             await pg.evaluate("document.getElementById('scroll').scrollTop = 0")
         await shot('01-title')
