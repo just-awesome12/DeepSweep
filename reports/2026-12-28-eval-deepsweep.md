@@ -4,7 +4,7 @@ This follows `2026-11-19-eval-deepsweep.md` and carries its open items forward.
 
 ## 1. Verdict
 
-**GO, but only for release: the game is missing players, not features.** The last report put release 1 to 3 days away. Since then 12 commits added a companion, boss talk and a picture card, and a search today still finds no public Deepsweep page. The score drops from 26 to 24, the lowest GO, because the last report missed the strongest competitor.
+**GO, but stop building: the game is missing measured players, not features.** The game is live at https://dragonking85.itch.io/deepsweep, and no play numbers are recorded anywhere in this repo. Since the last report 12 commits added a companion, boss talk and a picture card. The score drops from 26 to 24, the lowest GO, because the last report missed the strongest competitor.
 
 Sunk cost is not part of this verdict. Five more weeks of polish do not make the game more worth releasing, and they are not a reason to keep polishing.
 
@@ -25,7 +25,7 @@ Tap a tile to flip it → a number shows how many buried tiles touch it → clea
 | Creator fit | 5 | 5 | Programming and automation; no backend needed. |
 | **Total** | **26** | **24/35** | No score of 1. Hard gates pass: the trap-or-cache gamble is still a twist a short clip can show. |
 
-- **Distance to shippable MVP:** 1 day. The build writes `dist/Deepsweep-itch.zip` and `store/itch-page.md` holds the page text. Nothing in the code blocks release.
+- **Distance to shippable MVP:** 0 days. The game is released. Each update is one build and one upload of `dist/Deepsweep-itch.zip`.
 - **Reusable parts if you pivoted:** the seeded generator and logic solver, the balance bot, the run state machine, the art sheets, the one-file build.
 
 ## 4. Comparables
@@ -41,10 +41,10 @@ Tap a tile to flip it → a number shows how many buried tiles touch it → clea
 
 ## 5. What you are missing
 
-1. **A release.** Every score above rests on desk research. No person outside this repo has played the game.
+1. **Evidence from players.** Every score above rests on desk research. The game is live, but no views, plays, ratings or comments are recorded here.
 2. **Any measurement.** The game has no analytics and no `metrics/` log. Human win rates are "not measured" in the README. You cannot tell a good change from a bad one.
 3. **The real competitor.** The November report compared Deepsweep with paid PC games and called "free, browser, phone" a gap. On itch.io that slot is taken, and by a game with close to 1,500 ratings. Play Dragonsweeper before you write another line of store text.
-4. **A link in the share card.** The card names "Deepsweep daily" and a date. A stranger who sees it has no way to reach the game.
+4. **A link in the share card.** The card named "Deepsweep daily" and a date, so a stranger who saw it had no way to reach the game. Fixed with this report: the card now ends with the game's address.
 5. **A reason to pay or a place to pay.** Monetization has been 2 since November. itch.io donations cost one setting to turn on.
 6. **A creator profile.** No `game-trend-profile.md` exists, so budget, goal (income or audience) and target platforms are still guesses.
 
@@ -56,24 +56,24 @@ Tap a tile to flip it → a number shows how many buried tiles touch it → clea
 
 ## 7. Sharpen
 
-Release this week, with two small changes only: add the game's address to the share card, and turn on donations. Stop adding features until 30 days of itch.io numbers exist.
+Upload the build that carries the share card address, and turn on donations. Stop adding features until 30 days of itch.io numbers exist.
 
 ## 8. Kill switch
 
 No current benchmark for a free web puzzle game was found, so **thresholds are not verified**. Use your own first month as the baseline.
 
-- **Carried forward from November:** release, then read itch.io views, plays and ratings for 30 days.
+- **Carried forward from November:** read itch.io views, plays and ratings for 30 days.
 - **Iterate:** if the play-to-view ratio is low, the page is the problem (cover, first screenshot, first line), not the game.
 - **Stop adding features:** if plays do not grow in the second month.
 - **Stop sooner:** if players call the game unfair or confusing, because that removes gaps 1 and 2.
-- **New:** if no release happens by 11 January 2027, treat the project as a hobby and score it as one. That is a fair choice, but it is a different goal.
+- **New:** if no itch.io numbers are logged in `metrics/deepsweep.md` by 11 January 2027, treat the project as a hobby and score it as one. That is a fair choice, but it is a different goal.
 
 Hand the first numbers to `tracking-game-metrics`.
 
 ## 9. Assumptions and unknowns
 
 - **Assumed:** solo developer, near-zero budget, free web release, no server. Read from the repo, not stated by you.
-- **Not verified:** that Deepsweep is unreleased. One search found no page; a page under another name or an unlisted page does not show up that way.
+- **Corrected after writing:** the first version of this report said the game was unreleased, because a web search did not find its page. You supplied the address. The release date and the page's numbers are not known here.
 - **Not verified:** Dragonsweeper's launch date and complaints; BroomSweeper's current price; whether Tiled Gambit and Sweep Happens launched (the Steam listing for Tiled Gambit still shows a July 2026 date).
 - **Not verified:** web portal revenue shares. Sources still conflict. CrazyGames' own docs accept portrait games "especially if they are mobile friendly" (read December 2026); Poki's layout rules were not found.
 - **Rating snapshots carry no dates** on the itch.io tag pages.
