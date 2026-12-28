@@ -10,6 +10,10 @@
 - Cover image: `cover-630x500.png`
 - Screenshots: `04-floor.png`, `07-boss-floor.png`, `05-shop.png`, `10-title-progress.png`, `02-guide.png`
 
+## Before you upload
+
+- `GAME_URL` in `src/meta.js` holds the address of this page: https://dragonking85.itch.io/deepsweep. The daily result card ends with it. Change it there if the page moves, then run `npm run build`.
+
 ## Title
 
 Deepsweep
