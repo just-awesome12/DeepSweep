@@ -73,7 +73,7 @@ function dayBefore(key) {
  * Set it once the store page exists. While it is empty, the result has no address line.
  * @type {string}
  */
-const GAME_URL = '';
+const GAME_URL = 'https://dragonking85.itch.io/deepsweep';
 
 /**
  * The daily result as text to share. It shows how each floor went, never where anything was buried.

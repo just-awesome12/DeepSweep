@@ -12,7 +12,7 @@
 
 ## Before you upload
 
-- Set `GAME_URL` in `src/meta.js` to the address of this page, then run `npm run build`. The daily result card ends with that address.
+- `GAME_URL` in `src/meta.js` holds the address of this page: https://dragonking85.itch.io/deepsweep. The daily result card ends with it. Change it there if the page moves, then run `npm run build`.
 
 ## Title
 
