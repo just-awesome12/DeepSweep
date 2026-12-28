@@ -69,14 +69,23 @@ function dayBefore(key) {
 }
 
 /**
+ * The public address of the game, shown as the last line of the shared daily result.
+ * Set it once the store page exists. While it is empty, the result has no address line.
+ * @type {string}
+ */
+const GAME_URL = '';
+
+/**
  * The daily result as text to share. It shows how each floor went, never where anything was buried.
  * One row per floor: cleared or not, then one mark for each trap hit, cache opened and gem found.
+ * The last line is the address of the game, when there is one.
  * @param {Run} run A finished daily run.
  * @param {number} streak Days in a row with a finished daily, today included.
  * @param {Date} [date]
+ * @param {string} [url] The address to share. Defaults to `GAME_URL`.
  * @returns {string}
  */
-function dailyCard(run, streak, date = new Date()) {
+function dailyCard(run, streak, date = new Date(), url = GAME_URL) {
   const won = run.phase === PHASE.WON;
   const rows = FLOORS.map((floor, k) => {
     const log = run.stats.floors[k];
@@ -89,6 +98,7 @@ function dailyCard(run, streak, date = new Date()) {
     `${won ? 'Won' : 'Lost'} \u00b7 score ${run.score} \u00b7 best x${run.stats.bestMultiplier}`,
     ...rows,
     ...(streak > 1 ? [`Day streak ${streak}`] : []),
+    ...(url ? [url] : []),
   ].join('\n');
 }
 
@@ -243,4 +253,4 @@ class Profile {
   }
 }
 
-if (typeof module !== 'undefined') module.exports = { FEATS, ACHIEVEMENTS, starsFor, dailyRun, dailyCard, Profile };
+if (typeof module !== 'undefined') module.exports = { FEATS, ACHIEVEMENTS, starsFor, dailyRun, dailyCard, GAME_URL, Profile };

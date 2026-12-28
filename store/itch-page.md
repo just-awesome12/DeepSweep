@@ -10,6 +10,10 @@
 - Cover image: `cover-630x500.png`
 - Screenshots: `04-floor.png`, `07-boss-floor.png`, `05-shop.png`, `10-title-progress.png`, `02-guide.png`
 
+## Before you upload
+
+- Set `GAME_URL` in `src/meta.js` to the address of this page, then run `npm run build`. The daily result card ends with that address.
+
 ## Title
 
 Deepsweep
